@@ -40,7 +40,7 @@ the upstream test environment. `requirements-test.lock` fixes their transitive
 versions and hashes. Update it with uv 0.12.18:
 
 ```sh
-uv pip compile requirements-test.in --python-version 3.13 --generate-hashes --no-emit-index-url --output-file requirements-test.lock
+uv pip compile requirements-test.in --python-version=3.13 --generate-hashes --output-file=requirements-test.lock
 ```
 
 Repeat that command and check that the lock stays unchanged. Production wheel
