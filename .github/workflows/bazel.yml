@@ -1,6 +1,9 @@
 name: Bazel
 
 on:
+  merge_group:
+    types: [checks_requested]
+    branches: [master]
   pull_request:
   push:
     branches: [master]
@@ -10,6 +13,7 @@ permissions:
 
 jobs:
   python3:
+    timeout-minutes: ${{ github.event_name == 'merge_group' && 300 || 360 }}
     name: Bazel Python (${{ matrix.arch }})
     strategy:
       fail-fast: false
@@ -37,3 +41,18 @@ jobs:
       - name: Verify the proposed checkout through an independent consumer
         working-directory: tests/bazel_consumer
         run: bazel test --override_module=sonic-py-swsssdk=../.. //:distribution_test --test_output=errors
+
+  queue-validation:
+    name: Bazel queue validation
+    if: ${{ always() && github.event_name == 'merge_group' }}
+    needs: [python3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every Bazel job to succeed
+        env:
+          RESULT_PYTHON3: ${{ needs.python3.result }}
+        run: |
+          for result in "$RESULT_PYTHON3"; do
+            test "$result" = success || exit 1
+          done
