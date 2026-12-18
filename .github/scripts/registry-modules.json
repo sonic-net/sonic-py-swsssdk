@@ -1,0 +1,22 @@
+{
+  "sonic-py-swsssdk": {
+    "repository": "sonic-net/sonic-py-swsssdk",
+    "branch": "master",
+    "workflow": ".github/workflows/bazel.yml",
+    "adapter": "reviewed",
+    "architectures": [
+      "amd64"
+    ],
+    "legacy_repository": "sonic-net/sonic-py-swsssdk",
+    "mode": "overlay",
+    "patches": [],
+    "overlay": [
+      "BUILD.bazel",
+      "metadata.bzl",
+      "pytest_runner.py",
+      "requirements-test.in",
+      "requirements-test.lock",
+      "MODULE.bazel"
+    ]
+  }
+}
