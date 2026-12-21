@@ -1,6 +1,6 @@
 # Compatible versions already used by SONiC's shared Python environment.
 redis==8.2.1
 mock==3.0.5
-pytest==9.0.3
+pytest==9.2.0
 # The original slave environment requires pytest-cov without pinning its version.
 pytest-cov==7.1.0
