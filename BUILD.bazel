@@ -31,7 +31,7 @@ distribution_targets()
 
 filegroup(
     name = "source_files",
-    srcs = ["LICENSE", "setup.py"] + glob(["src/swsssdk/*.py", "src/swsssdk/config/*.json"]),
+    srcs = ["LICENSE", "install-requirements.txt", "setup.py"] + glob(["src/swsssdk/*.py", "src/swsssdk/config/*.json"]),
 )
 
 filegroup(
