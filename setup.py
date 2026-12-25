@@ -1,10 +1,10 @@
+import os
+
 from setuptools import setup
 
-dependencies = [
-    'redis>=4.5.4;python_version >= "3.0"',
-    'redis>=3.5.3;python_version < "3.0"',
-    'redis-dump-load',
-]
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'install-requirements.txt')) as f:
+    lines = [line.partition('#')[0].strip() for line in f]
+dependencies = [line for line in lines if line]
 
 high_performance_deps = [
     'hiredis>=0.1.4'

@@ -8,11 +8,7 @@ _METADATA = dict(
     distribution = "swsssdk",
     version = "2.0.1",
     python_tag = "py3",
-    requires = [
-        'redis>=4.5.4;python_version >= "3.0"',
-        'redis>=3.5.3;python_version < "3.0"',
-        "redis-dump-load",
-    ],
+    requires_file = "install-requirements.txt",
     extra_requires = {"high_perf": ["hiredis>=0.1.4"]},
     entry_points = {},
     license = "Apache 2.0",

@@ -7,6 +7,11 @@ bazel_dep(
     version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
     repo_name = "sonic_build_infra",
 )
+single_version_override(
+    module_name = "sonic-build-infra",
+    patch_strip = 1,
+    patches = ["//:site-packages-requires-file.patch"],
+)
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.toolchain(python_version = "3.13")
